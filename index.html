@@ -1,1 +1,128 @@
-test
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sản phẩm doanh nghiệp</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+
+      h2 {
+        margin-bottom: 20px;
+        color: #0f06ff;
+      }
+
+      .carousel-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .carousel {
+        display: flex;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        gap: 20px;
+      }
+
+      .item {
+        flex: 0 0 auto;
+        width: 220px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        padding: 10px;
+        background-color: #fff;
+      }
+
+      .item img {
+        width: 100%;
+        border-radius: 5px;
+        object-fit: cover;
+      }
+
+      .item h4 {
+        margin: 10px 0 5px;
+        font-size: 16px;
+        color: #222;
+      }
+
+      .item p {
+        font-size: 14px;
+        color: #555;
+      }
+
+      .scroll-btn {
+        background-color: transparent;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        padding: 10px;
+        user-select: none;
+      }
+
+      .scroll-btn:hover {
+        color: #007f5f;
+      }
+    </style>
+    <h2 class="text-center">Tin tức sự kiện</h2>
+    <div class="container text-center">
+      <div class="carousel" id="carousel">
+        <!-- Item 1 -->
+        <div class="item">
+          <img src="./thịt kho cầm súg.png" alt="thịt kho" />
+          <h4>thịt kho giảm giá sốc</h4>
+          <p>Giá chỉ 500 triệu đồng, có đáng mua năm 2025?</p>
+        </div>
+        <!-- Item 2 -->
+        <div class="item">
+          <img src="./thịt kho cầm súg.png" alt="vinslow" />
+          <h4>Vinslow "đại hạ giá"</h4>
+          <p>Xe máy điện chỉ còn từ 1 tỷ đồng!</p>
+        </div>
+        <!-- Item 3 -->
+        <div class="item">
+          <img src="./thịt kho cầm súg.png" alt="thịt kho Bank" />
+          <h4>HDBank được vinh danh</h4>
+          <p>Thương hiệu quốc gia năm 2024</p>
+        </div>
+        <!-- Item 4 -->
+        <div class="item">
+          <img src="./thịt kho cầm súg.png" alt="Xiaomi kho" />
+          <h4>Xiaomi Pad 7S Pro 12.5</h4>
+          <p>"Quái vật hiệu năng" ở phân khúc tầm trung</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      function scrollCarousel(direction) {
+        const carousel = document.getElementById("carousel");
+        const scrollAmount = 250; // pixels
+        carousel.scrollBy({
+          left: direction * scrollAmount,
+          behavior: "smooth",
+        });
+      }
+
+      {
+        const title = document.querySelector("title");
+        const boxes = document.querySelectorAll(".box");
+        const containerBody = document.querySelector(".container_body");
+      }
+    </script>
+  </body>
+</html>
