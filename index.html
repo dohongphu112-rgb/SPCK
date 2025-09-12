@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sản phẩm doanh nghiệp</title>
-    <link rel="stylesheet" href="style.css" />
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -23,7 +22,9 @@
         margin-bottom: 20px;
         color: #0f06ff;
       }
-
+      .d-none {
+        display: none;
+      }
       .carousel-container {
         position: relative;
         display: flex;
@@ -78,6 +79,10 @@
       }
     </style>
     <h2 class="text-center">Tin tức sự kiện</h2>
+    <button class="btn">Hiển thị</button>
+
+    <div class="box d-none">ABC</div>
+
     <div class="container text-center">
       <div class="carousel" id="carousel">
         <!-- Item 1 -->
@@ -107,22 +112,45 @@
       </div>
     </div>
 
-    <script src="script.js"></script>
+    <script></script>
     <script>
-      function scrollCarousel(direction) {
-        const carousel = document.getElementById("carousel");
-        const scrollAmount = 250; // pixels
-        carousel.scrollBy({
-          left: direction * scrollAmount,
-          behavior: "smooth",
-        });
+      const eleButton = document.querySelector(".btn");
+      const eleBox = document.querySelector(".box");
+
+      console.log(eleBox);
+
+      function onclick_btn() {
+        console.log("click");
+        eleBox.classList.remove("d-none");
       }
 
-      {
-        const title = document.querySelector("title");
-        const boxes = document.querySelectorAll(".box");
-        const containerBody = document.querySelector(".container_body");
-      }
+      eleButton.addEventListener("click", onclick_btn);
+            fetch("https://jsa44.nextgentra.com/api/posts?populate=", {
+        headers: {
+          Authorization:
+            "1a3b0df53c752e2ca1b20d8b3445fd68b9a21ab2417c1bfd62ccd9efb576a6387a33b15370eb42cf121e6bb54c13bb84b40ab462de97bc2a0d3a2da0082c6b2a1374848ae02520a8b9ad978b660fda2d141c996fd285df97f2811379c9d4f76392f96fd4a1e0902fe51eaf3d5b17ef7a0775e1b022291722a7b1a8c476f9b523",
+        },
+      })
+        .then((response) => response.json())
+        .then((json) => {
+          console.log(json.data);
+
+          for (let i = 0; i < json; i++) {
+            console.log(json[i]);
+
+            // ele1.innerHTML =
+            //   ele1.innerHTML +
+            //   `
+            //     <div>
+            //       <h3>"title"</h3>
+            //     </div>
+            //     <div>
+            //       <p>"Description:"</p>
+            //     </div>
+            
+            // `;
+          }
+        });
     </script>
   </body>
 </html>
